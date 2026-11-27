@@ -11,7 +11,7 @@
 :root {
   --text-scale: 1; color-scheme: dark;
   --bg: #0d0c0b; --bg2: #151311; --panel: #1b1815; --panel2: #221e1a; --line: #3a3127;
-  --ink: #ece4d6; --ink2: #b9ad9a; --ink3: #8a7f6f;
+  --ink: #ece4d6; --ink2: #b9ad9a; --ink3: #928674;
   --brass: #b8955a; --brass2: #d9b77a; --ox: #8e2b2b; --ox2: #b44a42; --paper: #efe6d2; --paperink: #2a2118;
   --green: #5f8a6a; --blue: #6f8aa8; --yellow: #e2c76a;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
@@ -212,7 +212,7 @@ details.history > div { display: flex; flex-direction: column; gap: .65rem; opac
 .actions { border-top: 1px solid var(--line); padding-top: .8rem; position: sticky; bottom: 0; background: var(--bg); }
 .ask { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
 .ask h3 { width: 100%; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; color: var(--ink3); margin: 0 0 .2rem; }
-.tone-group { display: inline-flex; gap: .3rem; align-items: center; border: 1px solid var(--line); border-radius: 99px; padding: .15rem .2rem .15rem .8rem; }
+.tone-group { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: .3rem; align-items: center; border: 1px solid var(--line); border-radius: 99px; padding: .15rem .2rem .15rem .8rem; }
 .tone-group .tlabel { font-size: .95rem; margin-right: .2rem; }
 .tone-group.asked .tlabel { color: var(--ink3); }
 
@@ -562,7 +562,7 @@ window.LA_CONFIG = {
       K_ROUTINE_PILLS: 'Felix gives Augusta her evening pills each night',
       K_FELIX_UP_2135: 'Felix went up at about 21:35 for her pills',
       K_FELIX_BACK_2210: 'Felix returned at 22:10 saying she would play later',
-      K_PIANO_2320: 'The piano was heard 23:20â€“23:38',
+      K_PIANO_2320: 'The piano was heard 23:20–23:38',
       K_PIANO_SELF: 'The piano can play itself',
       K_PIANO_HABIT: 'Augusta starts playback by hand at about 23:00',
       K_PIANO_LOG: 'The piano controller logs the source of each command',
@@ -585,12 +585,12 @@ window.LA_CONFIG = {
       K_PAINTING_COPY: 'Harrier at Dusk is a copy',
       K_CELESTE_SALE: 'Celeste sold the original Harrier',
       K_CELESTE_DEBT: "Celeste's gallery debts",
-      K_CELESTE_CALL: "Celeste's phone call 22:15â€“22:38",
+      K_CELESTE_CALL: "Celeste's phone call 22:15–22:38",
       K_LOAN_1830: 'Augusta refused Celeste a loan at 18:30',
       K_NATH_FRIDAY_Q: "Augusta's hypothetical legal question to Nathaniel",
       K_NATH_ARG_1600: 'Nathaniel argued with Augusta at 16:00',
       K_NATH_ASLEEP: 'Nathaniel was asleep from about 00:20',
-      K_RUPERT_CASH: 'Rupert took Â£2,000 from the cash box',
+      K_RUPERT_CASH: 'Rupert took £2,000 from the cash box',
       K_RUPERT_CELLAR: 'Rupert was in the cellar and the yard after midnight',
       K_TOBIAS_JOURNALIST: 'Tobias emailed a journalist',
       K_CANCER: "Augusta's terminal diagnosis",
@@ -606,7 +606,8 @@ window.LA_CONFIG = {
       K_MILK_TRAY: 'The hot-milk tray left outside the music room',
       K_ALARM_1957: 'The old house alarm code was 1957',
       K_FELIX_SAW_1957: 'Felix watched Augusta key in 1957 on Friday night',
-      K_KEY_INPUT_TOBIAS: 'Tobias played the piano 10:02â€“10:24 on Saturday to test it',
+      K_KEY_INPUT_TOBIAS: 'Tobias played the piano 10:02–10:24 on Saturday to test it',
+      K_MARA_LIBRARY_2340: 'Mara was reading in the library at about 23:40',
       K_EVENING_ROOM: 'Own whereabouts during the evening'
     },
     knows: {
@@ -614,9 +615,75 @@ window.LA_CONFIG = {
       celeste: ['K_ANNOUNCEMENT', 'K_ROUTINE_PILLS', 'K_FELIX_UP_2135', 'K_FELIX_BACK_2210', 'K_PIANO_2320', 'K_JACKET_2301', 'K_PAINTING_COPY', 'K_CELESTE_SALE', 'K_CELESTE_DEBT', 'K_CELESTE_CALL', 'K_LOAN_1830', 'K_NATH_ASLEEP', 'K_FELIX_TOD_CLAIM', 'K_HARROW_HOUSE', 'K_EVENING_ROOM', 'K_MORNING_SCENE', 'K_ALARM_1957'],
       rupert: ['K_ANNOUNCEMENT', 'K_ROUTINE_PILLS', 'K_FELIX_UP_2135', 'K_FELIX_BACK_2210', 'K_PIANO_2320', 'K_JACKET_2301', 'K_RUPERT_CASH', 'K_RUPERT_CELLAR', 'K_FELIX_TOD_CLAIM', 'K_HARROW_HOUSE', 'K_EVENING_ROOM', 'K_CELESTE_CALL', 'K_MORNING_SCENE', 'K_ALARM_1957'],
       nathaniel: ['K_ANNOUNCEMENT', 'K_ROUTINE_PILLS', 'K_FELIX_UP_2135', 'K_FELIX_BACK_2210', 'K_PIANO_2320', 'K_JACKET_2301', 'K_FELIX_WATCH_2318', 'K_NATH_FRIDAY_Q', 'K_NATH_ARG_1600', 'K_CELESTE_DEBT', 'K_HARROW_HOUSE', 'K_EVENING_ROOM', 'K_CELESTE_CALL'],
-      hester: ['K_ANNOUNCEMENT', 'K_ROUTINE_PILLS', 'K_FELIX_UP_2135', 'K_PIANO_2320', 'K_PIANO_SELF', 'K_PIANO_HABIT', 'K_DYSTONIA', 'K_SESSIONS_ELEANOR', 'K_CODES', 'K_CODE_1957', 'K_HESTER_2231', 'K_ROBES_FRESH', 'K_JACKET_2352', 'K_TERRACE_BOLTED', 'K_NATH_ARG_1600', 'K_ILLNESS_SUSPECTED', 'K_FELIX_TERRACE_1140', 'K_FELIX_TOD_CLAIM', 'K_HARROW_HOUSE', 'K_EVENING_ROOM', 'K_MORNING_SCENE', 'K_MILK_TRAY', 'K_ALARM_1957', 'K_FELIX_SAW_1957'],
+      hester: ['K_ANNOUNCEMENT', 'K_ROUTINE_PILLS', 'K_FELIX_UP_2135', 'K_PIANO_2320', 'K_PIANO_SELF', 'K_PIANO_HABIT', 'K_DYSTONIA', 'K_SESSIONS_ELEANOR', 'K_CODES', 'K_CODE_1957', 'K_HESTER_2231', 'K_ROBES_FRESH', 'K_JACKET_2352', 'K_TERRACE_BOLTED', 'K_NATH_ARG_1600', 'K_ILLNESS_SUSPECTED', 'K_FELIX_TERRACE_1140', 'K_FELIX_TOD_CLAIM', 'K_HARROW_HOUSE', 'K_EVENING_ROOM', 'K_MORNING_SCENE', 'K_MILK_TRAY', 'K_ALARM_1957', 'K_FELIX_SAW_1957', 'K_MARA_LIBRARY_2340'],
       tobias: ['K_ANNOUNCEMENT', 'K_ROUTINE_PILLS', 'K_PIANO_2320', 'K_PIANO_SELF', 'K_PIANO_HABIT', 'K_PIANO_LOG', 'K_SESSIONS_ELEANOR', 'K_LEDGER', 'K_CODES', 'K_CODE_1957', 'K_LOAN_1830', 'K_TOBIAS_JOURNALIST', 'K_GRANTS', 'K_HARROW_HOUSE', 'K_EVENING_ROOM', 'K_ALARM_1957', 'K_KEY_INPUT_TOBIAS'],
-      mara: ['K_ANNOUNCEMENT', 'K_ROUTINE_PILLS', 'K_PIANO_2320', 'K_PIANO_SELF', 'K_DYSTONIA', 'K_SESSIONS_ELEANOR', 'K_THUD_2152', 'K_STAIR_SIGHTING', 'K_PLAYBACK_IDENTICAL', 'K_MARA_IDENTITY', 'K_ELEANOR_LETTER', 'K_PAINTING_COPY', 'K_HARROW_HOUSE', 'K_EVENING_ROOM']
+      mara: ['K_ANNOUNCEMENT', 'K_ROUTINE_PILLS', 'K_PIANO_2320', 'K_PIANO_SELF', 'K_DYSTONIA', 'K_SESSIONS_ELEANOR', 'K_THUD_2152', 'K_STAIR_SIGHTING', 'K_PLAYBACK_IDENTICAL', 'K_MARA_IDENTITY', 'K_ELEANOR_LETTER', 'K_PAINTING_COPY', 'K_HARROW_HOUSE', 'K_EVENING_ROOM', 'K_MARA_LIBRARY_2340']
+    },
+
+    /* Half-knowledge: the character suspects this but cannot prove it. A node may express it only as a suspicion. */
+    suspects: {
+      hester: ['K_MARA_IDENTITY', 'K_ILLNESS_SUSPECTED'],
+      tobias: ['K_DYSTONIA'],
+      mara: ['K_ELEANOR_DEATH'],
+      celeste: ['K_ALARM_1957'],
+      nathaniel: ['K_CELESTE_DEBT']
+    },
+
+    /* Secrets each character conceals. They may only be revealed by a gated node: a topic with a prerequisite,
+       or a reaction to presented evidence. Revealing one in an ungated opening topic is a premature disclosure. */
+    conceals: {
+      felix: ['K_SESSIONS_ELEANOR', 'K_DYSTONIA', 'K_PIANO_SELF', 'K_CANCER', 'K_ELEANOR_DEATH', 'K_STATEMENT_NAMES_FELIX', 'K_MURDER', 'K_FELIX_SAW_1957'],
+      celeste: ['K_PAINTING_COPY', 'K_CELESTE_SALE', 'K_LOAN_1830'],
+      rupert: ['K_RUPERT_CASH', 'K_RUPERT_CELLAR'],
+      nathaniel: ['K_NATH_FRIDAY_Q', 'K_NATH_ARG_1600'],
+      hester: ['K_HESTER_2231', 'K_MILK_TRAY', 'K_DYSTONIA', 'K_PIANO_SELF', 'K_SESSIONS_ELEANOR'],
+      tobias: ['K_LEDGER', 'K_TOBIAS_JOURNALIST', 'K_SESSIONS_ELEANOR'],
+      mara: ['K_MARA_IDENTITY', 'K_ELEANOR_LETTER', 'K_THUD_2152', 'K_STAIR_SIGHTING', 'K_PLAYBACK_IDENTICAL', 'K_MARA_LIBRARY_2340']
+    },
+
+    /* Facts a character can legitimately learn during the investigation by being shown one of these items.
+       A node may state such a fact only if its trigger guarantees the item has been shown or is held. */
+    learnable: {
+      K_PIANO_SELF: ['fr_piano_log', 'st_hester_piano', 'ev_ledger', 'st_tobias_systems'],
+      K_SESSIONS_ELEANOR: ['ev_ledger', 'st_hester_piano', 'fr_ribbon', 'ev_eleanor_letter', 'st_tobias_ledger'],
+      K_MARA_IDENTITY: ['st_mara_identity'],
+      K_CELESTE_SALE: ['st_celeste_painting'],
+      K_PAINTING_COPY: ['ev_conservation_notes', 'st_mara_copy'],
+      K_ALARM_1957: ['ev_keypad_config', 'st_hester_code'],
+      K_CODE_1957: ['ev_keypad_config', 'st_hester_code'],
+      K_FELIX_WATCH_2318: ['st_nath_watch'],
+      K_ELEANOR_LETTER: ['ev_eleanor_letter'],
+      K_GRANTS: ['ev_foundation_accounts']
+    },
+
+    /* False beliefs held sincerely. Stating one is not a lie and not a knowledge violation, but only the listed
+       characters may hold it. */
+    beliefs: {
+      B_AUGUSTA_PLAYS: { text: 'Augusta played the piano herself every night', heldBy: ['celeste', 'rupert', 'nathaniel'], contradicts: 'K_PIANO_SELF' },
+      B_ALIVE_AT_2320: { text: 'Augusta was alive when the music began at 23:20', heldBy: ['celeste', 'rupert', 'nathaniel', 'hester', 'tobias'], contradicts: 'K_MURDER' },
+      B_ANNOUNCE_DISINHERIT: { text: 'The announcement was about cutting the children off', heldBy: ['celeste', 'rupert'], contradicts: 'K_STATEMENT_NAMES_FELIX' },
+      B_AUGUSTA_CONFESSING_OWN_GUILT: { text: 'Augusta meant to confess to a death she herself caused', heldBy: ['nathaniel'], contradicts: 'K_STATEMENT_NAMES_FELIX' },
+      B_LOCKED_HERSELF_IN: { text: 'Augusta locked herself in, in a temper', heldBy: ['hester'], contradicts: 'K_MURDER' },
+      B_TOD_MIDNIGHT: { text: 'She died around midnight after going down for air', heldBy: ['celeste', 'rupert'], contradicts: 'K_TERRACE_BOLTED' },
+      B_ELEANOR_ILL: { text: 'Eleanor was ill and died young', heldBy: ['celeste', 'hester'], contradicts: 'K_ELEANOR_DEATH' }
+    },
+
+    /* Deliberate lies. A lie is told by someone who knows the truth it contradicts. */
+    lies: {
+      L_FELIX_WELL: { by: 'felix', text: 'She was well when I left at about 22:04', contradicts: 'K_MURDER' },
+      L_FELIX_PLAYED: { by: 'felix', text: 'She played at twenty past eleven', contradicts: 'K_DYSTONIA' },
+      L_FELIX_TOD: { by: 'felix', text: 'Dead around midnight; went down for air', contradicts: 'K_MURDER' },
+      L_FELIX_SLEPT: { by: 'felix', text: 'Went to bed at 23:50 and slept', contradicts: 'K_MURDER' },
+      L_FELIX_ANNOUNCEMENT: { by: 'felix', text: 'The announcement was family business, the will', contradicts: 'K_STATEMENT_NAMES_FELIX' },
+      L_FELIX_TIMER: { by: 'felix', text: 'She asked me to set the timer', contradicts: 'K_PIANO_HABIT' },
+      L_FELIX_LOCKED: { by: 'felix', text: 'She locked herself in after I left', contradicts: 'K_MURDER' },
+      L_FELIX_ELEANOR_NATURAL: { by: 'felix', text: 'Eleanor died of heart failure', contradicts: 'K_ELEANOR_DEATH' },
+      L_FELIX_ROBE: { by: 'felix', text: 'Someone else must have worn the robe', contradicts: 'K_MURDER' },
+      L_HESTER_NOUP: { by: 'hester', text: 'I did not go up again after dinner', contradicts: 'K_HESTER_2231' },
+      L_RUPERT_BED: { by: 'rupert', text: 'In bed by midnight and slept', contradicts: 'K_RUPERT_CELLAR' },
+      L_NATH_NOIDEA: { by: 'nathaniel', text: 'I have no idea what the announcement was', contradicts: 'K_NATH_FRIDAY_Q' },
+      L_CELESTE_GENUINE: { by: 'celeste', text: 'The Carrow is the original', contradicts: 'K_CELESTE_SALE' },
+      L_MARA_ROOM: { by: 'mara', text: 'I stayed in my room all night', contradicts: 'K_THUD_2152' }
     }
   };
 })();
@@ -748,7 +815,7 @@ window.LA_CONFIG = {
     exams: { blood: 'fr_vase_blood' } });
   add({ id: 'ev_piano', name: 'Piano playback unit', kind: 'digital', category: 'Digital', loc: 'music',
     summary: 'A slim control unit fixed beneath the keyboard of the concert grand.',
-    detail: 'A modern reproducing system fitted in 2019: it can move the real keys and hammers to perform a recorded file on the piano\'s own strings, indistinguishable from a person playing in the room. A small screen and five buttons: PLAY, STOP, REC, TIMER, MENU. It keeps an internal event log.',
+    detail: 'A modern reproducing system fitted in 2019, replacing an older reproducing action that had been in the piano since 1986: it can move the real keys and hammers to perform a recorded file on the piano\'s own strings, indistinguishable from a person playing in the room. A small screen and five buttons: PLAY, STOP, REC, TIMER, MENU. It keeps an internal event log.',
     exams: { digital: 'fr_piano_log' } });
   add({ id: 'ev_typewriter', name: 'Olivetti typewriter', kind: 'document', category: 'Documents', loc: 'music',
     summary: 'A 1970s electric typewriter on the writing desk, cover off.',
@@ -871,7 +938,7 @@ window.LA_CONFIG = {
     records: [{ d: 'sat', t: '15:00', type: 'record', text: 'Laundry book: fresh guest robes placed in all guest rooms' }] });
   add({ id: 'ev_cellar_scanner', name: 'Cellar inventory scanner', kind: 'digital', category: 'Digital', loc: 'service',
     summary: 'A handheld barcode scanner in a wall cradle at the foot of the cellar steps.',
-    detail: 'Used to log bottles in and out. Its history shows three "lookup" scans on Sunday morning — 00:38 (1990 Château Margaux), 00:44 (the same bottle), 00:51 (a 2005 Pomerol) — and no "out" scans. On the tasting shelf: the 1990 Margaux, opened, two-thirds empty, one glass.',
+    detail: 'Used to log bottles in and out. Its history shows three "lookup" scans on Sunday morning — 00:38 (1990 Château Margaux), 00:44 (the same bottle), 00:51 (a 2005 Pomerol) — and no "out" scans. On the tasting shelf: the 1990 Margaux, opened, two-thirds empty, one glass. The SOCO team lifted prints from the bottle and glass: Rupert Blackwood\'s (from the elimination set).',
     records: [{ d: 'sun', t: '00:38', type: 'record', text: 'Cellar scanner lookup' }, { d: 'sun', t: '00:44', type: 'record', text: 'Cellar scanner lookup' }, { d: 'sun', t: '00:51', type: 'record', text: 'Cellar scanner lookup' }] });
   add({ id: 'ev_cctv', name: 'Gate and yard cameras', kind: 'digital', category: 'Digital', loc: 'service',
     summary: 'The estate\'s two cameras: the main gate, and the kitchen yard.',
@@ -888,7 +955,7 @@ window.LA_CONFIG = {
   function fr(o) { o.kind = 'forensic'; o.category = 'Forensic'; add(o); }
   fr({ id: 'fr_autopsy', name: 'Post-mortem report', source: 'ev_body', discipline: 'autopsy', available: 'Mon 10 Nov, 15:00',
     summary: 'Dr Ines Okafor, Home Office pathologist.',
-    detail: '**Cause of death:** blunt-force head injury. A single depressed fracture of the left temporal bone with a curved upper margin (radius roughly 4 cm), with underlying haemorrhage. Unconsciousness would have been immediate; death within minutes.\n\n**Fall assessment:** no other injuries consistent with a fall down a stone stair — no fractures of the wrists or face, no bruising to knees, hips, shoulders or elbows. A small fingertip-pattern bruise on the right upper arm.\n\n**Lividity:** dominant on the front and right side, consistent with the position in which she was found. A second, fainter area across the back and buttocks, showing a regular lozenge-lattice pattern of pressure blanching. In my opinion the body lay on its back on a patterned surface for a period — probably some hours — and was then moved and laid face-down.\n\n**Blood on the riser:** a small deposit consistent with passive seepage from the existing head wound where the head rested against the step; there is no second injury corresponding to that step.\n\n**Gastric contents:** a substantial, recognisable meal (venison, potato, red wine), little emptied.\n\n**Time of death:** body temperature at 08:20 Sunday, in a cold lobby, gives a broad range of approximately 21:00 Saturday to 01:00 Sunday.',
+    detail: '**Cause of death:** blunt-force head injury. A single depressed fracture of the left temporal bone with a curved upper margin (radius roughly 4 cm), with underlying haemorrhage. Unconsciousness would have been immediate; death within minutes.\n\n**Fall assessment:** no other injuries consistent with a fall down a stone stair — no fractures of the wrists or face, no bruising to knees, hips, shoulders or elbows. A small fingertip-pattern bruise on the right upper arm.\n\n**Lividity:** dominant on the front and right side, consistent with the position in which she was found. A second, fainter area across the back and buttocks, showing a regular lozenge-lattice pattern of pressure blanching. In my opinion the body lay on its back on a patterned surface for a period — probably some hours — and was then moved and laid face-down.\n\n**Blood on the riser:** a small deposit consistent with passive seepage from the existing head wound where the head rested against the step; there is no second injury corresponding to that step.\n\n**Gastric contents:** a substantial, recognisable meal (venison, potato, red wine), little emptied.\n\n**Time of death:** body temperature taken by the police surgeon at 08:20 Sunday, in a cold lobby, gives a broad range of approximately 21:00 Saturday to 01:00 Sunday.',
     limits: 'Temperature-based estimates are imprecise, especially when a body has been moved between environments. Gastric emptying varies widely between individuals; the stomach contents suggest death nearer to the meal than later, but cannot fix a time. The opinion that the body was moved after death is firm.',
     records: [{ d: 'sat', t: '21:00', type: 'estimate', text: 'PM estimate: death between ~21:00 and ~01:00 (broad)' }] });
   fr({ id: 'fr_tox', name: 'Toxicology report', source: 'ev_body', discipline: 'toxicology', available: 'Tue 11 Nov, 10:00',
@@ -901,7 +968,7 @@ window.LA_CONFIG = {
     limits: 'Fibre evidence is class evidence: the fibres are consistent with that rug, not uniquely identified with it. Their number and position indicate prolonged contact rather than a brush in passing.' });
   fr({ id: 'fr_glasses', name: 'Trace report: glasses chain', source: 'ev_glasses', discipline: 'trace', available: 'Mon 10 Nov, 17:30',
     summary: 'The clasp and chain of the reading glasses.',
-    detail: 'The spring clasp has been pulled open by a sudden jerk; the ring is distorted. A single red wool fibre, matching the music-room rug, is caught in the hinge of the spectacles.',
+    detail: 'The spring clasp has been pulled open; the distortion is consistent with a sudden jerk; the ring is distorted. A single red wool fibre, matching the music-room rug, is caught in the hinge of the spectacles.',
     limits: 'Cannot say when the clasp opened.' });
   fr({ id: 'fr_rug_blood', name: 'Presumptive blood test: rug', source: 'ev_rug', discipline: 'blood', available: 'Sun 9 Nov, 20:00',
     summary: 'Tests on the scrubbed patch of the music-room rug.',
@@ -926,7 +993,7 @@ window.LA_CONFIG = {
     records: [{ d: 'sat', t: '21:58', type: 'record', text: 'Piano: TIMER SET for 23:20 (front panel)' }, { d: 'sat', t: '23:20', type: 'record', text: 'Piano: PLAYBACK START (timer) — to 23:38' }] });
   fr({ id: 'fr_watch_data', name: 'Smartwatch data extraction', source: 'ev_watch', discipline: 'digital', available: 'Mon 10 Nov, 11:00',
     summary: 'Heart-rate and sensor log recovered from the watch.',
-    detail: 'SAT 08 NOV (heart rate, bpm)\n21:16–21:37  64–70 (resting)\n21:41  88\n21:46  104\n21:50  121\n21:52:30  138\n21:53:10  SENSOR CONTACT LOST (off-wrist)\nSUN 09 NOV\n00:46:22  SENSOR CONTACT RESTORED\n00:51  HR: no reading\n00:56  HR: no reading\n… "no reading" every 5 minutes until 12:31, when the watch was removed at the mortuary.\n\nSync settings: the watch uploads each morning to a companion account shared with "Dr F. Harrow (physician)" — daily heart-rate summaries, irregular-rhythm alerts. The Saturday-night data had not yet synced.',
+    detail: 'SAT 08 NOV (heart rate, bpm)\n21:16–21:37  64–70 (resting)\n21:41  88\n21:46  104\n21:50  121\n21:52:30  138\n21:53:10  SENSOR CONTACT LOST\nSUN 09 NOV\n00:46:22  SENSOR CONTACT RESTORED\n00:51  HR: no reading\n00:56  HR: no reading\n… "no reading" every 5 minutes until 12:31, when the watch was removed at the mortuary.\n\nSync settings: the watch uploads each morning to a companion account shared with "Dr F. Harrow (physician)" — daily heart-rate summaries, irregular-rhythm alerts. The Saturday-night data had not yet synced.',
     limits: '"No reading" can be caused by a loose fit or very cold skin, as well as by the absence of a pulse. "Contact lost" means the optical sensor stopped touching skin — the watch was taken off, or slipped.',
     records: [{ d: 'sat', t: '21:52', type: 'record', text: 'Watch: heart rate 138 bpm' }, { d: 'sat', t: '21:53', type: 'record', text: 'Watch: sensor contact lost' }, { d: 'sun', t: '00:46', type: 'record', text: 'Watch: sensor contact restored — no readings follow' }] });
   fr({ id: 'fr_phone_data', name: 'Phone extraction', source: 'ev_phone', discipline: 'digital', available: 'Mon 10 Nov, 11:00',
@@ -940,12 +1007,12 @@ window.LA_CONFIG = {
     limits: 'Partial recovery. The name in the third fragment falls across a splice and cannot be read. Authorship is inferred from the machine and its location; the text itself does not say who "you" is.' });
   fr({ id: 'fr_ash', name: 'Document examination: burnt paper', source: 'ev_grate_ash', discipline: 'documents', available: 'Tue 11 Nov, 12:00',
     summary: "Charred fragments recovered from Dr Harrow's grate.",
-    detail: 'Heavy cream bond paper, typed — the typeface matches the Olivetti in the music room. Legible on fragments under infrared: "…ROURKE…", "…Harrow H…", "…14 March 1991…", "…chlorpromazine…", "…read this alo…". Also part of a printed hospital form, "HARROW HOUSE — MEDICATION ADMINISTRATION RECORD — Patient: E. Lind…", with a column of handwritten doses and the initials "F.H." repeated down it.',
-    limits: 'Fragments only. Burning took place after the fire was laid at 18:00; it cannot be dated more precisely.' });
+    detail: 'Heavy cream bond paper, typed — the typeface is the same design as the Olivetti in the music room (a class match: other machines of that model share it). Legible on fragments under infrared: "…ROURKE…", "…Harrow H…", "…14 March 1991…", "…chlorpromazine…", "…read this alo…". Also part of a printed hospital form, "HARROW HOUSE — MEDICATION ADMINISTRATION RECORD — Patient: E. Lind…", with a column of handwritten doses and the initials "F.H." repeated down it.',
+    limits: 'Fragments only. The ash lies on top of the burnt-down logs, so the paper went into an already-burning fire (lit at 18:00 according to the laundry book); the method cannot date it more precisely.' });
   fr({ id: 'fr_robe_trace', name: 'Trace report: guest robe', source: 'ev_robe', discipline: 'trace', available: 'Mon 10 Nov, 17:30',
     summary: "Examination of the navy robe from Dr Harrow's room.",
     detail: 'Right shoulder: a smear of face powder, matching in composition and shade the powder sampled from the victim\'s face at post-mortem. One long silver hair, 41 cm, root-less, microscopically consistent with the victim\'s head hair. A few red wool fibres consistent with the music-room rug near the right cuff. Nothing comparable on the left shoulder.',
-    limits: 'Microscopy and powder comparison are class-level; DNA from the hair (no root) is unlikely. The transfer indicates direct contact between the robe\'s right shoulder and the victim\'s face and hair.' });
+    limits: 'Microscopy and powder comparison are class-level; DNA from the hair (no root) is unlikely. The position and type of transfer are consistent with direct contact between the robe\'s right shoulder and a face and hair like the victim\'s; they cannot identify her uniquely.' });
   fr({ id: 'fr_box_prints', name: 'Fingerprint examination: archive box', source: 'ev_archive_box', discipline: 'fingerprints', available: 'Sun 9 Nov, 18:00',
     summary: 'Lid and folders of the Rourke correspondence box.',
     detail: 'Numerous fresh prints on the lid and the 1990 folders, identified from elimination prints as **Mara Lindqvist\'s**. Older prints of Tobias Wren on the box base.',
@@ -976,6 +1043,10 @@ window.LA_CONFIG = {
     summary: 'Says Augusta must have locked the music room herself after he left at about 22:04.',
     detail: '"Locked at half past ten? Then she locked herself in after I left. She did that when she was cross, and she was cross with everyone."',
     records: [{ d: 'sat', t: '22:05', type: 'claim', text: 'Felix: Augusta locked herself in after he left' }] });
+  st({ id: 'st_felix_grants', speaker: 'felix', name: 'Dr Harrow: Harrow House and the Foundation',
+    summary: 'Dr Harrow runs Harrow House Clinic, his father\'s clinic; the Blackwood Foundation has supported it since 1991.',
+    detail: '"My father\'s clinic; mine now. Thirty-six beds, a good reputation. The Blackwood Foundation has supported our research since 1991. Augusta was a patron of mental health long before it was fashionable. I\'m proud of what her money has done."',
+    records: [{ d: 'fri', t: '00:00', type: 'claim', text: 'Felix: the Foundation has funded Harrow House since 1991' }] });
   st({ id: 'st_felix_code', speaker: 'felix', name: "Dr Harrow: 'Half the household knew'",
     summary: 'Says the old alarm code was known to half the household.',
     detail: '"1957? Half the household has known that number for thirty years. The children grew up with it. Hester uses it. I imagine the plumber knows it. If someone used it in the night, Inspector, I would look at who had reason to go to her."' });
@@ -990,7 +1061,7 @@ window.LA_CONFIG = {
     records: [{ d: 'sat', t: '22:31', type: 'claim', text: 'Hester: music-room door locked, no answer' }] });
   st({ id: 'st_hester_piano', speaker: 'hester', name: 'Hester: "Madam hasn\'t played since \'83"',
     summary: "Augusta's right hand failed in 1983; she could not play. The piano plays itself. She started it by hand at about eleven every night.",
-    detail: '"Her hand went in the spring of \'83. The right one — it curled, it wouldn\'t do what she told it. She\'s not played properly since. That piano plays itself — there\'s a machine in it since 2019. Every night about eleven she\'d go and press the button and sit in the window and listen, with the door shut. The family think it\'s her. I\'ve never said. It wasn\'t mine to say. And the records… it was Miss Eleanor on those. I took her tea. I was twenty."',
+    detail: '"Her hand went in the spring of \'83. The right one — it curled, it wouldn\'t do what she told it. She\'s not played properly since. That piano plays itself — there\'s a machine in it since \'86, and a new one went in in 2019. Every night about eleven she\'d go and press the button and sit in the window and listen, with the door shut. The family think it\'s her. I\'ve never said. It wasn\'t mine to say. And the records… it was Miss Eleanor on those. I took her tea. I was twenty."',
     records: [{ d: 'sat', t: '23:00', type: 'claim', text: 'Hester: Augusta normally started the playback by hand ~23:00' }] });
   st({ id: 'st_hester_robes', speaker: 'hester', name: 'Hester: fresh robes on Saturday',
     summary: 'Laid fresh, pressed robes in every guest room at three on Saturday.',
@@ -1242,20 +1313,20 @@ window.LA_CONFIG = {
       "I'm a doctor, not a detective. I'm afraid that means very little to me.",
       "Forgive me — I don't see the connection."],
     topics: [
-      { id: 'f_evening', label: 'Your evening', initial: true, node: { id: 'f_evening', lines: [
+      { id: 'f_evening', label: 'Your evening', initial: true, node: { id: 'f_evening', lies: ['L_FELIX_WELL'], lines: [
         ['p', 'Take me through last night, Doctor.'],
         ['felix', 'Dinner until ten past nine — her birthday dinner. She made a little speech; you\'ll have heard. Then bridge in the drawing room.'],
         ['felix', "At about twenty-five to ten I went up with her evening tablets, as I have every night this weekend. I'm her physician; it's become a ritual."],
         ['felix', 'She was in the music room, at her desk. Tired, but in good spirits. She wouldn\'t take the tablets — cross with all of us, the way she gets — so I left them in the box. We talked about nothing very much, and she said she would play later — the Schubert. I left her by the window a few minutes after ten.'],
         ['felix', 'Then cards until ten to twelve, and bed.']],
         facts: ['K_ROUTINE_PILLS', 'K_FELIX_UP_2135', 'K_FELIX_BACK_2210', 'K_EVENING_ROOM'], gives: ['st_felix_account'] } },
-      { id: 'f_discovery', label: 'This morning', node: { id: 'f_discovery', lines: [
+      { id: 'f_discovery', label: 'This morning', node: { id: 'f_discovery', lies: ['L_FELIX_TOD'], lines: [
         ['p', 'You examined her this morning.'],
         ['felix', 'Hester screamed the house down at five to seven. I dressed and went. She was at the foot of that wretched stair.'],
         ['felix', "There was nothing to be done. Rigor in the jaw and limbs. I'd say she'd been dead some hours — around midnight."],
         ['felix', 'She often went down to the terrace for air after she played. In the dark, on stone, at sixty-eight… I warned her a hundred times.']],
         facts: ['K_FELIX_TOD_CLAIM'], gives: ['st_felix_tod'] } },
-      { id: 'f_after', label: 'After the music', node: { id: 'f_after', lines: [
+      { id: 'f_after', label: 'After the music', node: { id: 'f_after', lies: ['L_FELIX_PLAYED', 'L_FELIX_SLEPT'], lines: [
         ['p', 'And after the music?'],
         ['felix', 'She played at twenty past eleven, beautifully. We all stopped to listen. I went up at ten to twelve, read a little — Trollope, God help me — and slept like a log until Hester\'s scream.']],
         facts: ['K_PIANO_2320', 'K_EVENING_ROOM'], gives: ['st_felix_bed'] } },
@@ -1263,7 +1334,7 @@ window.LA_CONFIG = {
         ['felix', 'A great artist, and a difficult woman, and I loved her. Those things are not in tension, Inspector.'],
         ['felix', "Her heart had an irregular rhythm — nothing dramatic. I gave her the watch in the spring so I could keep an eye on it — it sends me her heart readings every morning. She hated it."]],
         facts: ['K_ILLNESS_SUSPECTED'] } },
-      { id: 'f_announcement', label: 'The announcement', node: { id: 'f_announcement', lines: [
+      { id: 'f_announcement', label: 'The announcement', node: { id: 'f_announcement', lies: ['L_FELIX_ANNOUNCEMENT'], lines: [
         ['p', '"Set right something I should have set right forty years ago." What did she mean?'],
         ['felix', 'Family business, I imagine. The will. Augusta liked to keep her children on their toes. She was a performer to the last.']],
         facts: ['K_ANNOUNCEMENT'] } },
@@ -1274,8 +1345,8 @@ window.LA_CONFIG = {
       { id: 'f_harrow', label: 'Harrow House Clinic', requires: { any: ['ev:ev_foundation_accounts', 'ev:ev_medical_bag', 'ev:fr_ash', 'ev:fr_ribbon', 'ev:ev_eleanor_letter'] }, node: { id: 'f_harrow', lines: [
         ['felix', "My father's clinic; mine now. Thirty-six beds, a good reputation."],
         ['felix', 'The Blackwood Foundation has supported our research since 1991. Augusta was a patron of mental health long before it was fashionable. I\'m proud of what her money has done.']],
-        facts: ['K_HARROW_HOUSE', 'K_GRANTS'] } },
-      { id: 'f_eleanor', label: 'Eleanor Rourke', requires: { any: ['ev:ev_portrait', 'ev:ev_ledger', 'ev:st_hester_piano', 'ev:ev_eleanor_letter', 'ev:fr_ribbon', 'ev:ev_empty_folder'] }, node: { id: 'f_eleanor', lines: [
+        facts: ['K_HARROW_HOUSE', 'K_GRANTS'], gives: ['st_felix_grants'] } },
+      { id: 'f_eleanor', label: 'Eleanor Rourke', requires: { any: ['ev:ev_portrait', 'ev:ev_ledger', 'ev:st_hester_piano', 'ev:ev_eleanor_letter', 'ev:fr_ribbon', 'ev:ev_empty_folder'] }, node: { id: 'f_eleanor', lies: ['L_FELIX_ELEANOR_NATURAL'], lines: [
         ['n', 'A pause, very slight.'],
         ['felix', "Augusta's younger sister. I knew her a little when we were young. A gifted, fragile girl. After her baby she became very ill."],
         ['felix', 'She died in 1991. Heart failure. It broke Augusta. She never spoke of her.']],
@@ -1296,7 +1367,7 @@ window.LA_CONFIG = {
         ['felix', 'User one is… Augusta. The old alarm code.'],
         ['felix', "1957? Half the household has known that number for thirty years. The children grew up with it. Hester uses it. I imagine the plumber knows it. If someone used it in the night, I'd look at who had reason to go to her."]],
         facts: ['K_ALARM_1957'], gives: ['st_felix_code'] } }],
-      st_hester_2231: [{ node: { id: 'f_p_h2231', lines: [
+      st_hester_2231: [{ node: { id: 'f_p_h2231', lies: ['L_FELIX_LOCKED'], lines: [
         ['felix', 'Locked at half past ten? Then she locked herself in after I left. She did that when she was cross, and she was cross with everyone.']], gives: ['st_felix_locked'] } }],
       ev_key: [{ node: { id: 'f_p_key', lines: [
         ['felix', 'Her key. She kept it on her always. I never had one.']] } }],
@@ -1308,7 +1379,7 @@ window.LA_CONFIG = {
         facts: ['K_ROUTINE_PILLS'], sets: ['felix_pills_refused'] } }],
       fr_tox: [{ node: { id: 'f_p_tox', lines: [
         ['felix', 'No evening dose. Exactly as I said: she refused them.']], sets: ['felix_pills_refused'] } }],
-      fr_piano_log: [{ node: { id: 'f_p_pianolog', lines: [
+      fr_piano_log: [{ node: { id: 'f_p_pianolog', lies: ['L_FELIX_TIMER'], lines: [
         ['n', 'He looks at the line "21:58:40 TIMER SET" for a long moment.'],
         ['felix', "Ah. Yes — I'd forgotten. Her eyes were tired, that little screen is fiddly, and she asked me to set the thing for later so she could rest. I pressed whatever she told me to press. I don't understand the machine."]],
         facts: ['K_PIANO_SELF'], gives: ['st_felix_timer'] } }],
@@ -1336,12 +1407,12 @@ window.LA_CONFIG = {
         ['felix', 'Since Michaelmas? Then I misremembered. In summer she went out every night.']] } }],
       ev_robe: [{ node: { id: 'f_p_robeobj', lines: [
         ['felix', 'The house robe. I put it on when I went up, to read. Is that significant?']] } }],
-      fr_robe_trace: [{ node: { id: 'f_p_robetrace', lines: [
+      fr_robe_trace: [{ node: { id: 'f_p_robetrace', lies: ['L_FELIX_ROBE'], lines: [
         ['n', 'Dr Harrow says nothing for so long that the rain becomes the loudest thing in the room.'],
         ['felix', 'Contamination, surely. Those robes go through the same laundry as everything of hers. Or someone borrowed it — my door doesn\'t lock, and I sleep very soundly.']], sets: ['felix_laundry_claim'] } }],
-      ev_laundry_book: [{ when: 'ev:fr_robe_trace', node: { id: 'f_p_laundry', lines: [
+      ev_laundry_book: [{ when: 'ev:fr_robe_trace', node: { id: 'f_p_laundry', lies: ['L_FELIX_ROBE'], lines: [
         ['felix', "Fresh at three o'clock. Then someone wore it after that. It hung on my chair all night, Inspector, in a room with no lock, in a house full of people."]] } }],
-      st_hester_robes: [{ when: 'ev:fr_robe_trace', node: { id: 'f_p_hrobes', lines: [
+      st_hester_robes: [{ when: 'ev:fr_robe_trace', node: { id: 'f_p_hrobes', lies: ['L_FELIX_ROBE'], lines: [
         ['felix', 'Hester is very thorough. It changes nothing: that robe hung in an unlocked room all night.']] } }],
       ev_photo_2301: [{ node: { id: 'f_p_photo', lines: [
         ['felix', 'My jacket, my whisky. I wore that jacket all evening; I am a man of my generation.']], facts: ['K_JACKET_2301'] } }],
@@ -1367,7 +1438,7 @@ window.LA_CONFIG = {
       fr_ash: [{ node: { id: 'f_p_frash', lines: [
         ['felix', 'In my grate.'],
         ['felix', 'Anyone could walk into my room. I am not the only guest in this house.']] } }],
-      fr_ribbon: [{ node: { id: 'f_p_ribbon', lines: [
+      fr_ribbon: [{ node: { id: 'f_p_ribbon', lies: ['L_FELIX_ELEANOR_NATURAL'], lines: [
         ['n', 'He reads it all. His face does not change; his colour does.'],
         ['felix', 'Augusta was dying, Inspector, and frightened. She wanted to drag the living down with her into her own guilt. Eleanor died of heart failure. I signed the certificate because that is what it was.']],
         facts: ['K_HARROW_HOUSE'] } }],
@@ -1406,20 +1477,20 @@ window.LA_CONFIG = {
         ['celeste', 'We went up just before midnight. Nat was asleep in twenty minutes — he snores like a lawnmower, so I know.'],
         ['celeste', "I couldn't sleep. I answered emails till after one. Gallery things. I didn't hear anything — that wing is miles from ours. Look at my laptop if you like; I'll unlock it."]],
         facts: ['K_NATH_ASLEEP', 'K_EVENING_ROOM'], gives: ['st_celeste_night'] } },
-      { id: 'c_morning', label: 'This morning', node: { id: 'c_morning', lines: [
+      { id: 'c_morning', label: 'This morning', node: { id: 'c_morning', beliefs: ['B_TOD_MIDNIGHT'], lines: [
         ['celeste', 'Hester screaming. I got there after Rupert. Felix was kneeling by her. He said she\'d been gone since around midnight — she must have gone down for air and fallen. I called 999 at five past seven.']],
         facts: ['K_FELIX_TOD_CLAIM', 'K_MORNING_SCENE'], gives: ['st_felix_tod'] } },
-      { id: 'c_mother', label: 'Your mother', node: { id: 'c_mother', lines: [
+      { id: 'c_mother', label: 'Your mother', node: { id: 'c_mother', beliefs: ['B_AUGUSTA_PLAYS'], lines: [
         ['celeste', 'She was magnificent at a distance. Up close she was a weather system.'],
         ['celeste', 'The only time she was ever soft was at eleven at night, at the piano, with the door shut. Every night of my childhood I sat on the landing and listened. That\'s who I\'ll miss — the one behind the door.']],
         facts: ['K_PIANO_2320'] } },
-      { id: 'c_announcement', label: 'The announcement', node: { id: 'c_announcement', lines: [
+      { id: 'c_announcement', label: 'The announcement', node: { id: 'c_announcement', beliefs: ['B_ANNOUNCE_DISINHERIT'], lines: [
         ['celeste', 'I imagine she was cutting us off. Or one of us. Mummy liked an audience for her executions.']] } },
       { id: 'c_felix', label: 'Dr Harrow', node: { id: 'c_felix', lines: [
         ['celeste', 'Felix is my godfather and the only person in this family who\'s ever been kind without sending an invoice. He was wrecked this morning. He knelt by her for ages.'],
         ['celeste', 'He runs a psychiatric clinic in Cumbria — Harrow House. Mummy\'s foundation has bankrolled it for ever.']],
         facts: ['K_HARROW_HOUSE'] } },
-      { id: 'c_collection', label: 'The collection', node: { id: 'c_collection', lines: [
+      { id: 'c_collection', label: 'The collection', node: { id: 'c_collection', lies: ['L_CELESTE_GENUINE'], lines: [
         ['p', 'The painting over the drawing-room fire.'],
         ['celeste', 'The Carrow? It\'s the best thing in the house. Daddy bought it in 1990. Why on earth are you asking about pictures?']],
         gives: ['st_celeste_genuine'] } },
@@ -1475,16 +1546,16 @@ window.LA_CONFIG = {
         ['rupert', 'Bridge till Felix went up — he does her pills, has done for years — and that killed the rubber. He was back about ten past ten, said she was on form, and we switched to rummy, the three of us.'],
         ['rupert', 'Celeste went off to make a call around quarter past. Nat disappeared to the loo about twenty past for a bit. I nipped out at ten to eleven, same reason. Then the music, and that was that.']],
         facts: ['K_FELIX_UP_2135', 'K_FELIX_BACK_2210', 'K_PIANO_2320', 'K_EVENING_ROOM', 'K_ROUTINE_PILLS', 'K_CELESTE_CALL'], gives: ['st_rupert_evening'] } },
-      { id: 'r_night', label: 'After midnight', node: { id: 'r_night', lines: [
+      { id: 'r_night', label: 'After midnight', node: { id: 'r_night', lies: ['L_RUPERT_BED'], lines: [
         ['rupert', 'Bed by twelve, out like a light. Clean living. Mostly.']], facts: ['K_EVENING_ROOM'], gives: ['st_rupert_bed'] } },
-      { id: 'r_mother', label: 'Your mother', node: { id: 'r_mother', lines: [
+      { id: 'r_mother', label: 'Your mother', node: { id: 'r_mother', beliefs: ['B_AUGUSTA_PLAYS'], lines: [
         ['rupert', 'She looked straight through me all weekend. She\'s done it since I was fifteen. I kept thinking: twenty-two months sober, Mum. Notice. She didn\'t.'],
         ['rupert', 'But God, when she played. When I was little I used to sit on the stairs outside the east wing and listen till I fell asleep.']] } },
-      { id: 'r_felix', label: 'Dr Harrow', node: { id: 'r_felix', lines: [
+      { id: 'r_felix', label: 'Dr Harrow', node: { id: 'r_felix', beliefs: ['B_TOD_MIDNIGHT'], lines: [
         ['rupert', "Felix paid for my second rehab and never told Mum. He's the closest thing I've had to a dad since Dad."],
         ['rupert', 'He was the one holding it together this morning. Told everyone she\'d gone down for air around midnight and fallen. Made it sound — survivable.']],
         facts: ['K_FELIX_TOD_CLAIM'] } },
-      { id: 'r_announcement', label: 'The announcement', node: { id: 'r_announcement', lines: [
+      { id: 'r_announcement', label: 'The announcement', node: { id: 'r_announcement', beliefs: ['B_ANNOUNCE_DISINHERIT'], lines: [
         ['rupert', 'I assumed it was about me. It usually is. "My son, the disappointment, will inherit a nice watch."']] } },
       { id: 'r_morning', label: 'This morning', node: { id: 'r_morning', lines: [
         ['rupert', 'Hester screaming. I got there right after Felix. She was just — lying there. Felix had his hand on her neck. He said it would\'ve been around midnight. Said she went down for air. I believed him. Why wouldn\'t I?']],
@@ -1533,12 +1604,12 @@ window.LA_CONFIG = {
         ['nathaniel', 'I was in the drawing room from a quarter past nine until ten to twelve. Bridge until Felix went up with Augusta\'s tablets, at about twenty-five to ten; rummy once he returned, at ten past ten.'],
         ['nathaniel', 'My wife took a call at a quarter past ten. I left once, for the cloakroom, at approximately twenty past ten, for perhaps seven minutes. I went to bed shortly before midnight and, I am told, fell asleep promptly.']],
         facts: ['K_EVENING_ROOM', 'K_FELIX_UP_2135', 'K_FELIX_BACK_2210', 'K_CELESTE_CALL', 'K_ROUTINE_PILLS'], gives: ['st_nath_evening'] } },
-      { id: 'n_music', label: 'The music', node: { id: 'n_music', lines: [
+      { id: 'n_music', label: 'The music', node: { id: 'n_music', beliefs: ['B_AUGUSTA_PLAYS', 'B_ALIVE_AT_2320'], lines: [
         ['nathaniel', 'At twenty past eleven she began to play, as she apparently did every night. Schubert.'],
         ['nathaniel', "Now that you ask — just before, Felix looked at his watch. Twice, which I noticed only because he is not a man who fidgets. He said, 'Listen. Any moment now.' And then she began."],
         ['nathaniel', 'I took it as the affection of an old friend who knew her habits.']],
         facts: ['K_PIANO_2320', 'K_FELIX_WATCH_2318'], gives: ['st_nath_watch'] } },
-      { id: 'n_announcement', label: 'The announcement', node: { id: 'n_announcement', lines: [
+      { id: 'n_announcement', label: 'The announcement', node: { id: 'n_announcement', lies: ['L_NATH_NOIDEA'], lines: [
         ['nathaniel', 'I have no idea. Augusta enjoyed suspense. I assumed something to do with the will, or the Foundation.']],
         facts: ['K_ANNOUNCEMENT'], gives: ['st_nath_announcement'] } },
       { id: 'n_augusta', label: 'Augusta', node: { id: 'n_augusta', lines: [
@@ -1548,13 +1619,13 @@ window.LA_CONFIG = {
         press: { id: 'n_cel_p', lines: [['p', 'Does your wife owe money she can\'t pay, Mr Ainsworth?'], ['nathaniel', 'I am not going to discuss my wife\'s affairs with you, Inspector, and as a member of the Bar I would gently remind you why.']], guarded: true } } }
     ],
     present: {
-      st_hester_day: [{ node: { id: 'n_p_hday', lines: [
+      st_hester_day: [{ node: { id: 'n_p_hday', beliefs: ['B_AUGUSTA_CONFESSING_OWN_GUILT'], lines: [
         ['n', 'Nathaniel takes off his glasses and folds them.'],
         ['nathaniel', "On Friday night, in the study, she asked me — 'as a lawyer, hypothetically' — whether a person who confessed to a wrong decades old, one involving a death, could be prosecuted, and whether anyone else could be."],
         ['nathaniel', 'I concluded she meant to confess to something she had done. On Saturday I asked her not to. I told her she would destroy us all — Celeste, the family name, and yes, my selection. I am not proud of the order.'],
         ['nathaniel', 'She told me nothing more. I did not know whose death she meant, and I still do not.']],
         facts: ['K_NATH_FRIDAY_Q', 'K_NATH_ARG_1600'], gives: ['st_nath_friday'] } }],
-      ev_leopold_letter: [{ node: { id: 'n_p_leopold', lines: [
+      ev_leopold_letter: [{ node: { id: 'n_p_leopold', beliefs: ['B_AUGUSTA_CONFESSING_OWN_GUILT'], lines: [
         ['nathaniel', 'Leopold gave her the same answer I did.'],
         ['nathaniel', "On Friday night she asked me the same question — 'hypothetically'. A death, decades ago; could a confession expose anyone else. I concluded she meant to confess to something she had done herself, and on Saturday at four I told her she would destroy us all. Celeste. The name. My selection, God help me. She told me nothing more."]],
         facts: ['K_NATH_FRIDAY_Q', 'K_NATH_ARG_1600'], gives: ['st_nath_friday'] } }],
@@ -1582,7 +1653,7 @@ window.LA_CONFIG = {
         ['hester', 'I screamed the house down. The doctor came, and Mr Rupert. The doctor said she\'d been gone since midnight or so, that she must\'ve gone down for air.'],
         ['hester', "The terrace door was bolted. Top and bottom, same as it's been since Michaelmas — I close it up for the winter at the end of September and it stays shut till April. She can't even reach the top one. Nobody's been out that door this autumn — if Madam wants the terrace she goes round by the conservatory like everyone else."]],
         facts: ['K_MORNING_SCENE', 'K_TERRACE_BOLTED', 'K_FELIX_TOD_CLAIM'], gives: ['st_hester_terrace', 'st_felix_tod'] } },
-      { id: 'h_evening', label: 'Your evening', initial: true, node: { id: 'h_evening', lines: [
+      { id: 'h_evening', label: 'Your evening', initial: true, node: { id: 'h_evening', lies: ['L_HESTER_NOUP'], lines: [
         ['hester', 'I did the turn-down at quarter to nine. Then the dinner things. The doctor went up at twenty-five, twenty-six minutes to ten with her tablets — I was crossing the hall with the coffee.'],
         ['hester', "After that I was in the kitchen till all hours. I didn't go up again. Not till the morning."]],
         facts: ['K_EVENING_ROOM', 'K_FELIX_UP_2135', 'K_ROUTINE_PILLS'], gives: ['st_hester_noup', 'st_hester_felix_up'] } },
@@ -1590,7 +1661,7 @@ window.LA_CONFIG = {
         ['hester', 'I do my round at twenty to twelve — lights, shutters, the doors. I passed the doctor on the landing at eight minutes to twelve, near enough; the hall clock had just gone. Still in his tweeds. He said, "Goodnight, Hester, it\'s been a long day."'],
         ['hester', 'The library lamp was on at twenty to — the young lady from Sweden reading. I left her be.'],
         ['hester', "Then my flat. I lock my door. I was asleep by half twelve."]],
-        facts: ['K_JACKET_2352', 'K_EVENING_ROOM'], gives: ['st_hester_jacket'] } },
+        facts: ['K_JACKET_2352', 'K_EVENING_ROOM', 'K_MARA_LIBRARY_2340'], gives: ['st_hester_jacket'] } },
       { id: 'h_saturday', label: 'Saturday', node: { id: 'h_saturday', lines: [
         ['hester', "There was a lot of talking behind doors yesterday. In the morning, about twenty to twelve, the doctor and Madam were out on the terrace a long time. Very serious. She had her hand on his arm."],
         ['hester', "And at four Mr Ainsworth had words with her in the conservatory. I was in the orangery passage. He said, 'You'll destroy all of us, Augusta, and for what?' And she said, 'For the truth, Nathaniel, which you will find is not a luxury.'"]],
@@ -1614,13 +1685,13 @@ window.LA_CONFIG = {
         rapport: 1 } },
       { id: 'h_music', label: 'The music', requires: { any: ['rap:hester>=2'] }, sensitive: true, node: { id: 'h_music', lines: [
         ['n', 'Hester puts down the teapot.'],
-        ['hester', "Her hand went in the spring of '83. The right one — it curled, it wouldn't do what she told it. She's not played properly since. That piano plays itself — there's a machine in it since 2019."],
+        ['hester', "Her hand went in the spring of '83. The right one — it curled, it wouldn't do what she told it. She's not played properly since. That piano plays itself — there's been a machine in it since '86, and a new one went in in 2019."],
         ['hester', "Every night about eleven she'd go and press the button and sit in the window and listen, with the door shut. The family think it's her. I've never said. It wasn't mine to say."],
         ['hester', 'And the records… it was Miss Eleanor on those. I took her tea. I was twenty.']],
         facts: ['K_DYSTONIA', 'K_PIANO_SELF', 'K_PIANO_HABIT', 'K_SESSIONS_ELEANOR'], gives: ['st_hester_piano'] } }
     ],
     present: {
-      ev_keypad_log: [{ node: { id: 'h_p_log', lines: [
+      ev_keypad_log: [{ node: { id: 'h_p_log', beliefs: ['B_LOCKED_HERSELF_IN'], lines: [
         ['n', 'Hester looks at "22:31 ENTRY #02" and her mouth sets.'],
         ['hester', "I took her milk up. Half ten. The music-room door was locked and I knocked and I said 'Madam, it's Hester', and there was nothing. No light under the door but the little one by the piano."],
         ['hester', "She locks herself in when she's in a temper — she was in one all day. There's only the one key to that room and she keeps it on her, in her cardigan pocket. So I left the tray and came down. I didn't want to tell you. If I'd gone and got the doctor… if I'd made a fuss…"]],
@@ -1651,7 +1722,7 @@ window.LA_CONFIG = {
       fr_robe_trace: [{ node: { id: 'h_p_robetrace', lines: [['hester', "Powder? On the doctor's robe? That was fresh at three o'clock. I pressed it myself."], ['n', 'She goes very still.']], facts: ['K_ROBES_FRESH'], gives: ['st_hester_robes'] } }],
       ev_photo_2301: [{ node: { id: 'h_p_photo', lines: [['hester', "That's the doctor in his tweeds. He was still in them at ten to twelve — I passed him on the landing."]], facts: ['K_JACKET_2352'], gives: ['st_hester_jacket'] } }],
       st_mara_night: [{ node: { id: 'h_p_mara', lines: [['hester', 'A tall man. In a dark robe.'], ['n', "She doesn't say 'one of my robes'. She doesn't have to."]], facts: ['K_ROBES_FRESH'] } }],
-      ev_portrait: [{ node: { id: 'h_p_portrait', lines: [['hester', "Miss Eleanor. That streak of white — she was born with it. The young lady restoring it has the very same, did you notice? I told myself I imagined it."]] } }],
+      ev_portrait: [{ node: { id: 'h_p_portrait', suspects: ['K_MARA_IDENTITY'], lines: [['hester', "Miss Eleanor. That streak of white — she was born with it. The young lady restoring it has the very same, did you notice? I told myself I imagined it."]] } }],
       st_mara_identity: [{ node: { id: 'h_p_maraid', lines: [['hester', "I knew it. The minute she walked in. Miss Eleanor's girl."], ['n', 'Hester cries, for the first time, quietly.']] } }],
       ev_eleanor_letter: [{ node: { id: 'h_p_eletter', lines: [['hester', "Miss Eleanor's hand. I'd know it anywhere."], ['hester', "'Dr Harrow's injections.' They told me she was ill. They never told me anything else."]] } }],
       fr_autopsy: [{ node: { id: 'h_p_pm', lines: [['hester', 'Moved? Somebody moved her? Somebody carried her down Madam\'s own stair and left her there for me to find?']] } }],
@@ -1730,7 +1801,7 @@ window.LA_CONFIG = {
     greet: [['mara', 'Inspector.']],
     defaultPresent: ['I don\'t know anything about that.', 'I\'m here to work on a painting, Inspector.', 'No.'],
     topics: [
-      { id: 'm_evening', label: 'Your evening', initial: true, node: { id: 'm_evening', lines: [
+      { id: 'm_evening', label: 'Your evening', initial: true, node: { id: 'm_evening', lies: ['L_MARA_ROOM'], lines: [
         ['mara', 'After dinner I went to my room. I read. I slept. I am a guest here for work; I keep to myself.']],
         facts: ['K_EVENING_ROOM'], gives: ['st_mara_room'] } },
       { id: 'm_collection', label: 'The collection', node: { id: 'm_collection', lines: [
@@ -1867,6 +1938,34 @@ window.LA_CONFIG = {
       answer: 1, finding: 'Nathaniel knew a confession about a death was coming; he feared it for his candidacy. He never knew whose death it was.' }
   ];
 
+  /* SUFFICIENT EVIDENCE ROUTES (remediation R-03).
+     A deduction opens only when the player holds every item of at least one route — a documented chain that
+     genuinely supports the conclusion (see design/narrative/CLUE_DEPENDENCY_GRAPH.md). On the board, a connection
+     activates a deduction only when both of its cards belong to the same fully-held route.
+     `pool` is derived (union of routes) and used only for display. */
+  var ROUTES = {
+    D1: [['fr_autopsy', 'fr_fibres'], ['fr_autopsy', 'fr_rug_blood'], ['fr_autopsy', 'ev_glasses'], ['fr_fibres', 'ev_stair_edges'], ['fr_rug_blood', 'ev_stair_edges']],
+    D2: [['fr_autopsy', 'fr_cast_blood'], ['fr_autopsy', 'ev_casts', 'ev_feature_photo'], ['fr_autopsy', 'fr_cast_prints', 'ev_feature_photo'], ['fr_autopsy', 'fr_vase_blood', 'ev_casts']],
+    D3: [['fr_piano_log', 'st_tobias_systems'], ['fr_piano_log', 'st_hester_piano'], ['fr_piano_log', 'st_mara_night'], ['st_hester_piano', 'st_mara_night'], ['ev_piano', 'st_hester_piano']],
+    D4: [['fr_watch_data', 'fr_autopsy'], ['fr_watch_data', 'st_mara_night'], ['fr_watch_data', 'fr_piano_log'], ['st_mara_night', 'st_hester_2231'], ['st_mara_night', 'fr_autopsy']],
+    D5: [['ev_keypad_log', 'st_felix_account'], ['ev_keypad_log', 'st_hester_felix_up'], ['ev_keypad_log', 'st_celeste_evening'], ['ev_keypad_log', 'st_rupert_evening'], ['ev_keypad_log', 'st_nath_evening']],
+    D6: [['ev_keypad_log', 'ev_keypad_config'], ['ev_keypad_log', 'fr_watch_data'], ['ev_keypad_log', 'st_hester_code'], ['ev_keypad_log', 'st_mara_night']],
+    D7: [['fr_robe_trace', 'ev_laundry_book', 'ev_photo_2301'], ['fr_robe_trace', 'st_hester_robes', 'st_hester_jacket'], ['fr_robe_trace', 'ev_laundry_book', 'st_hester_jacket'], ['fr_robe_trace', 'st_hester_robes', 'ev_photo_2301']],
+    D8: [['fr_ribbon', 'ev_leopold_letter'], ['fr_ribbon', 'ev_eleanor_letter'], ['fr_ribbon', 'ev_empty_folder'], ['fr_ribbon', 'ev_oncology_letter'], ['fr_ash', 'ev_leopold_letter'], ['fr_ash', 'ev_eleanor_letter']],
+    D9: [['ev_foundation_accounts', 'ev_medical_bag'], ['ev_foundation_accounts', 'fr_ash'], ['ev_foundation_accounts', 'ev_eleanor_letter'], ['ev_foundation_accounts', 'fr_ribbon'], ['st_felix_grants', 'ev_eleanor_letter'], ['st_felix_grants', 'fr_ash'], ['st_felix_grants', 'fr_ribbon']],
+    D10: [['ev_ledger', 'st_hester_piano'], ['ev_ledger', 'st_tobias_ledger'], ['ev_ledger', 'ev_eleanor_letter'], ['ev_eleanor_letter', 'fr_ribbon'], ['st_hester_piano', 'fr_ribbon']],
+    D11: [['ev_portrait', 'ev_eleanor_letter'], ['ev_portrait', 'st_mara_identity'], ['ev_portrait', 'fr_box_prints'], ['st_mara_identity', 'ev_eleanor_letter']],
+    D12: [['ev_harrier', 'ev_conservation_notes'], ['ev_harrier', 'st_mara_copy'], ['ev_harrier', 'st_celeste_painting'], ['ev_conservation_notes', 'st_tobias_1830']],
+    D13: [['ev_cellar_scanner', 'st_rupert_bed'], ['ev_cctv', 'st_rupert_bed'], ['fr_cashbox_prints', 'ev_rupert_tablet'], ['ev_cellar_scanner', 'ev_cctv']],
+    D14: [['st_hester_day', 'st_nath_announcement'], ['st_hester_day', 'ev_leopold_letter'], ['st_nath_friday', 'st_hester_day'], ['st_nath_friday', 'ev_leopold_letter']]
+  };
+  LA.data.deductions.forEach(function (d) {
+    d.routes = ROUTES[d.id] || [];
+    var u = {}; d.routes.forEach(function (r) { r.forEach(function (i) { u[i] = 1; }); });
+    d.pool = Object.keys(u);
+    delete d.min; delete d.mustInclude;
+  });
+
   LA.data.contradictions = [
     { id: 'C1', a: ['st_felix_account'], b: ['fr_watch_data'], title: '"She was well" vs. her heart', explanation: 'Dr Harrow says she was calm and well when he left at 22:04. Her watch shows her heart racing from 21:41 to 138 bpm at 21:52 — then contact lost.', who: 'felix', item: 'fr_watch_data' },
     { id: 'C3', a: ['st_felix_account'], b: ['fr_piano_log'], title: '"She\'ll play later" vs. the timer', explanation: 'Dr Harrow says she meant to play later. At 21:58, while he was with her, the piano was set to play by itself at 23:20.', who: 'felix', item: 'fr_piano_log' },
@@ -1992,7 +2091,7 @@ window.LA_CONFIG = {
     ],
     notices: {
       searches: 'DS Akande: "Searches authorised. The guest wing and the archive office are open to you."',
-      firstLab: 'DS Akande: "Lab results are filed in your journal as they come back. Each report says when it actually arrived."',
+      firstLab: 'DS Akande: "Lab reports go straight into your journal as soon as each examination is complete."',
       accuseReady: 'DS Akande: "Super says you can make an accusation whenever you\'re ready. Once you do, that\'s our case — make it count."'
     },
     titleQuote: 'Everyone heard her play. No one saw her hands.'
@@ -2020,7 +2119,7 @@ window.LA_CONFIG = {
 (function () {
   'use strict';
   var LA = window.LA;
-  var KEY = window.LA_TEST ? 'lastAlibi.TEST.v3' : 'lastAlibi.save.v3'; // tests never touch the player's save
+  var KEY = (window.LA_TEST || /[?&]test=1/.test(location.search)) ? 'lastAlibi.TEST.v3' : 'lastAlibi.save.v3'; // tests never touch the player's save
   var VERSION = 3;
 
   function fresh(difficulty) {
@@ -2114,25 +2213,79 @@ window.LA_CONFIG = {
       obj.v = VERSION;
       return obj;
     },
-    /* Drop references to content that no longer exists, so a content edit can never brick a save. */
+    /* Validate and repair every branch, so a content edit, an old version or a hand-edited backup can never put
+       an invalid reference or value into play. Unknown ids are dropped; wrong types are reset; numbers are clamped.
+       Returns the repaired state; s.__repairs counts what was changed (not persisted). */
     sanitize: function (s) {
-      var items = LA.data.items, ded = {}, con = {};
-      LA.data.deductions.forEach(function (d) { ded[d.id] = 1; });
-      LA.data.contradictions.forEach(function (c) { con[c.id] = 1; });
-      Object.keys(s.items).forEach(function (id) { if (!items[id]) delete s.items[id]; });
-      Object.keys(s.deductions).forEach(function (id) { if (!ded[id]) delete s.deductions[id]; });
-      Object.keys(s.contradictions).forEach(function (id) { if (!con[id]) delete s.contradictions[id]; });
-      Object.keys(s.board.cards).forEach(function (cid) {
-        var ref = s.board.cards[cid].ref;
-        if (!LA.sys.board.refExists(ref)) delete s.board.cards[cid];
+      var D = LA.data, base = fresh(s && s.meta && s.meta.difficulty), repairs = 0;
+      var isObj = function (o) { return o && typeof o === 'object' && !Array.isArray(o); };
+      var keyset = function (list, f) { var o = {}; list.forEach(function (x) { o[f ? f(x) : x] = 1; }); return o; };
+      var ded = keyset(D.deductions, function (d) { return d.id; }), con = keyset(D.contradictions, function (c) { return c.id; });
+      var pois = {}; Object.keys(D.locations).forEach(function (l) { D.locations[l].pois.forEach(function (p) { pois[p.id] = 1; }); });
+      var nodes = LA.sys.interrogation ? LA.sys.interrogation.allNodes() : {};
+      var slots = keyset(D.reconSlots, function (x) { return x.id; }), cards = keyset(D.reconCards, function (x) { return x.id; });
+      var hints = keyset(D.hints, function (x) { return x.id; }), discs = keyset(D.disciplines, function (x) { return x.id; });
+      var num = function (v, lo, hi, dflt) { v = +v; if (!isFinite(v)) { repairs++; return dflt; } if (v < lo || v > hi) repairs++; return Math.max(lo, Math.min(hi, v)); };
+      // branch types
+      Object.keys(base).forEach(function (k) {
+        if (k === 'v' || k === 'done' || k === 'seenIntro' || k === 'briefed' || k === 'reconTests') return;
+        var want = base[k];
+        if (Array.isArray(want) ? !Array.isArray(s[k]) : (isObj(want) && !isObj(s[k]))) { s[k] = want; repairs++; }
       });
-      s.board.links = s.board.links.filter(function (l) { return s.board.cards[l.a] && s.board.cards[l.b]; });
-      if (['detective', 'investigator', 'mastermind'].indexOf(s.meta.difficulty) < 0) s.meta.difficulty = 'mastermind';
+      ['seen', 'rapport', 'guarded', 'talked', 'log'].forEach(function (k) { if (!isObj(s.dialogue[k])) { s.dialogue[k] = {}; repairs++; } });
+      ['cards', 'notes'].forEach(function (k) { if (!isObj(s.board[k])) { s.board[k] = {}; repairs++; } });
+      if (!Array.isArray(s.board.links)) { s.board.links = []; repairs++; }
+      if (!isObj(s.accusation.draft)) { s.accusation.draft = {}; repairs++; }
+      if (!Array.isArray(s.accusation.submissions)) { s.accusation.submissions = []; repairs++; }
+      function prune(obj, valid) { Object.keys(obj).forEach(function (k) { if (!valid(k, obj[k])) { delete obj[k]; repairs++; } }); }
+      prune(s.items, function (id, v) { if (!D.items[id] || !isObj(v)) return false; v.at = +v.at || 0; v.reviewed = !!v.reviewed; return true; });
+      prune(s.visited, function (id) { return !!D.locations[id]; });
+      prune(s.inspected, function (id) { return !!pois[id]; });
+      prune(s.exams, function (k, v) { var p = k.split('|'); return D.items[p[0]] && discs[p[1]] && (v === null || (D.items[v] && D.items[p[0]].exams && D.items[p[0]].exams[p[1]] === v)); });
+      prune(s.deductions, function (id, v) { if (!ded[id] || !isObj(v)) return false; v.confirmed = !!v.confirmed; v.attempts = num(v.attempts, 0, 1e6, 0); return true; });
+      prune(s.contradictions, function (id) { return !!con[id]; });
+      prune(s.recon, function (id, v) { return !!cards[id] && !!slots[v]; });
+      prune(s.hints, function (id, v) { if (!hints[id]) return false; s.hints[id] = num(v, 0, 4, 0); return true; });
+      prune(s.dialogue.seen, function (id) { return !!nodes[id]; });
+      prune(s.dialogue.talked, function (id) { return !!D.characters[id]; });
+      prune(s.dialogue.guarded, function (id) { return !!D.characters[id]; });
+      prune(s.dialogue.rapport, function (id, v) { if (!D.characters[id]) return false; s.dialogue.rapport[id] = num(v, -10, 10, 0); return true; });
+      prune(s.dialogue.log, function (id, v) {
+        if (!D.characters[id] || !Array.isArray(v)) return false;
+        s.dialogue.log[id] = v.filter(function (e) { var ok = isObj(e) && (e.node ? !!nodes[e.node] : (e.def != null && D.items[e.item])); if (!ok) repairs++; return ok; });
+        return true;
+      });
+      prune(s.board.cards, function (id, c) { if (!isObj(c) || typeof c.ref !== 'string' || !LA.sys.board.refExists(c.ref)) return false; c.x = num(c.x, 0, 2300, 40); c.y = num(c.y, 0, 1500, 40); return true; });
+      prune(s.board.notes, function (id, n) { if (!isObj(n)) return false; n.text = String(n.text == null ? '' : n.text).slice(0, 2000); n.x = num(n.x, 0, 2300, 60); n.y = num(n.y, 0, 1500, 60); return true; });
+      s.board.links = s.board.links.filter(function (l) { var ok = isObj(l) && s.board.cards[l.a] && s.board.cards[l.b] && l.a !== l.b; if (ok) l.label = String(l.label || 'related').slice(0, 40); else repairs++; return ok; });
+      s.playerContradictions = (Array.isArray(s.playerContradictions) ? s.playerContradictions : []).filter(function (p) { return isObj(p) && D.items[p.a] && D.items[p.b]; });
+      // accusation draft: keep only fields of the right type pointing at real things
+      var d = s.accusation.draft;
+      if (d.culprit && !D.characters[d.culprit]) { delete d.culprit; repairs++; }
+      ['motive', 'method', 'time', 'opportunity'].forEach(function (k) { if (d[k] != null && typeof d[k] !== 'string') { delete d[k]; repairs++; } });
+      ['concealment', 'evidence'].forEach(function (k) { if (d[k] != null) d[k] = (Array.isArray(d[k]) ? d[k] : []).filter(function (x) { return typeof x === 'string' && (k !== 'evidence' || D.items[x]); }).slice(0, k === 'evidence' ? 6 : 20); });
+      ['contraA', 'contraB'].forEach(function (k) { if (d[k] && !D.items[d[k]]) { delete d[k]; repairs++; } });
+      ['loose', 'truth'].forEach(function (k) { if (d[k] != null && !isObj(d[k])) { delete d[k]; repairs++; } });
+      s.accusation.submissions = s.accusation.submissions.filter(function (x) { return isObj(x) && isObj(x.result) && isObj(x.answers); });
+      // settings and meta
+      var st = isObj(s.settings) ? s.settings : (repairs++, base.settings);
+      st.volume = num(st.volume, 0, 1, 0.6); st.textSize = [1, 1.15, 1.3].indexOf(+st.textSize) >= 0 ? +st.textSize : 1;
+      st.muted = st.muted !== false; st.reduceMotion = !!st.reduceMotion; st.grain = st.grain !== false;
+      st.markers = st.markers === true || st.markers === false ? st.markers : null;
+      s.settings = st;
+      if (['detective', 'investigator', 'mastermind'].indexOf(s.meta.difficulty) < 0) { s.meta.difficulty = 'mastermind'; repairs++; }
+      if (LA.state.SCREENS.indexOf(s.meta.screen) < 0) { s.meta.screen = 'map'; repairs++; }
+      if (s.meta.location != null && !D.locations[s.meta.location]) { s.meta.location = null; repairs++; }
+      s.done = !!s.done; s.seenIntro = !!s.seenIntro; s.briefed = !!s.briefed; s.reconTests = num(s.reconTests || 0, 0, 1e6, 0);
+      Object.defineProperty(s, '__repairs', { value: repairs, enumerable: false, configurable: true });
       return s;
     },
+    SCREENS: ['map', 'location', 'journal', 'lab', 'suspects', 'board', 'timeline', 'accusation', 'evaluation'],
     exportJSON: function () { return JSON.stringify(S, null, 1); },
     importJSON: function (text) {
+      if (typeof text !== 'string' || text.length > 5e6) throw new Error('Not a save file');
       var obj = JSON.parse(text);
+      if (!obj || typeof obj !== 'object' || !obj.meta || !obj.items) throw new Error('Not a save file');
       S = LA.state.sanitize(LA.state.migrate(obj));
       LA.state.saveNow();
       return S;
@@ -2242,9 +2395,9 @@ window.LA_CONFIG = {
   var NOTES = {
     autopsy: 'Post-mortem examination applies to the body only.',
     toxicology: 'Toxicology needs biological samples — blood, tissue. Nothing suitable here.',
-    fingerprints: 'The bureau examines the item: no usable ridge detail, or nothing that adds to what you already know.',
+    fingerprints: 'The bureau finds no usable ridge detail on this item. (That does not mean no one touched it: many surfaces do not hold prints.)',
     trace: 'The trace unit finds nothing of evidential value beyond what is visible.',
-    blood: 'Presumptive tests are negative.',
+    blood: 'No staining suitable for a presumptive blood test was found on this item.',
     digital: 'There is no data to extract from this item.',
     documents: 'The document examiner finds nothing beyond what can be read with the naked eye.'
   };
@@ -2438,11 +2591,9 @@ window.LA_CONFIG = {
     heldInPool: function (d) { return d.pool.filter(function (id) { return LA.has(id); }); },
     ready: function (d) {
       if (b.confirmed(d.id)) return false;
-      var held = b.heldInPool(d);
-      if (held.length < d.min) return false;
-      return (d.mustInclude || []).every(function (group) { return group.some(function (id) { return LA.has(id); }); });
+      return d.routes.some(function (r) { return r.every(function (id) { return LA.has(id); }); });
     },
-    /* deductions a link "activates": both ends are held items in the pool of a ready deduction */
+    /* deductions a link "activates": both cards belong to one sufficient route the player fully holds */
     deductionsForLink: function (link) {
       var s = LA.state.get();
       var ca = s.board.cards[link.a], cb = s.board.cards[link.b];
@@ -2450,7 +2601,9 @@ window.LA_CONFIG = {
       var pa = parse(ca.ref), pb = parse(cb.ref);
       if (pa.t !== 'item' || pb.t !== 'item') return [];
       return LA.data.deductions.filter(function (d) {
-        return b.ready(d) && d.pool.indexOf(pa.id) >= 0 && d.pool.indexOf(pb.id) >= 0;
+        return !b.confirmed(d.id) && d.routes.some(function (r) {
+          return r.indexOf(pa.id) >= 0 && r.indexOf(pb.id) >= 0 && r.every(function (id) { return LA.has(id); });
+        });
       });
     },
     /* deductions the player may open now, depending on difficulty */
@@ -2468,7 +2621,11 @@ window.LA_CONFIG = {
       return LA.data.deductions.filter(function (d) { return !b.confirmed(d.id) && d.pool.some(function (id) { return pinned[id]; }); });
     },
     answer: function (id, idx) {
-      var d = b.ded(id), ok = d && d.answer === idx;
+      var d = b.ded(id);
+      if (!d) return false;
+      if (b.confirmed(id)) return d.answer === idx;          // already a finding: no second confirmation, no counter change
+      if (!b.ready(d)) return false;                          // the player does not hold a sufficient route
+      var ok = d.answer === idx;
       LA.state.act(function (s) {
         var rec = s.deductions[id] = s.deductions[id] || { confirmed: false, attempts: 0 };
         rec.attempts++;
@@ -2909,7 +3066,11 @@ window.LA_CONFIG = {
       '<rect x="300" y="380" width="160" height="80" fill="#5a4a3a"/>' + lamp(390, 330));
   };
 
-  LA.art.scene = function (id) { return (S[id] || S.lobby)(); };
+  LA.art.scene = function (id) {
+    var loc = LA.data.locations && LA.data.locations[id];
+    var label = 'Illustration: ' + LA.esc(loc ? loc.name : 'Blackwood Estate');
+    return (S[id] || S.lobby)().replace('role="img"', 'role="img" aria-label="' + label + '"');
+  };
 
   /* Small map thumbnails reuse a stylised floor plan */
   LA.art.mapPlan = function () {
@@ -3083,7 +3244,7 @@ window.LA_CONFIG = {
     var api = { close: close, body: body, panel: panel };
     openSheets.push(api);
     if (opts.render) opts.render(body, api);
-    setTimeout(function () { var f = panel.querySelector('.sheet-body button, .sheet-body input, .sheet-body textarea') || panel.querySelector('button.x'); if (f) f.focus(); }, 30);
+    setTimeout(function () { var f = panel.querySelector('.sheet-body button:not([disabled]), .sheet-body input:not([disabled]), .sheet-body textarea') || panel.querySelector('button.x'); if (f) f.focus(); }, 30);
     return api;
   };
   LA.ui.closeAllSheets = function () { openSheets.slice().forEach(function (s) { s.close(); }); };
@@ -3115,7 +3276,7 @@ window.LA_CONFIG = {
     var meta = [LA.ui.kindLabel(it)];
     if (it.loc && LA.get.loc(it.loc)) meta.push(LA.get.loc(it.loc).name);
     if (it.speaker) meta.push('Said by ' + LA.get.char(it.speaker).name);
-    if (it.available) meta.push('Report received ' + it.available);
+    if (it.kind === 'forensic') meta.push('Examination complete · report on file');
     wrap.appendChild(h('p.meta', meta.join(' · ')));
     if (it.kind === 'statement') wrap.appendChild(h('p.claimnote', 'A statement records what someone claims. It is not established fact.'));
     wrap.appendChild(h('p.summary', { html: LA.fmt(it.summary) }));
